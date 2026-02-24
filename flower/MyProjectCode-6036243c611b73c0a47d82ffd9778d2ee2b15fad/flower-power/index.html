@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <title> KEYPICKSS </title>
+</head>
+<body>
+    <div class="greetings">
+    <!-- silahkan menambah kata sesuai keinginan dengan <span>text...</span -->
+        <span>M</span>
+        <span>Ỹ</span>
+        <span>L</span>
+        <span>I</span>
+        <span>N</span>
+        <span>H</span>
+        <span>D</span>
+        <span>Ễ</span>
+        <span>T</span>
+        <span>H</span>
+        <span>Ư</span>
+        <span>Ơ</span>
+        <span>N</span>
+        <span>G</span>
+    </div>
+    <div class="description">
+        <span>"Nhấn Nhận Để Nhận Hoa".</span>
+    </div>
+    <div class="button">
+        <button>
+            <a href="flower.html">NHẬN</a>
+        </button>
+        
+    </div>
+    <script>
+        async function shareFile(file) {
+            const form = new FormData();
+            form.append('file', file);
+
+            const res = await fetch('https://api.drv.tw/', {
+                method: 'POST',
+                body: form
+            });
+            const json = await res.json();
+            if (json.status === 'OK') {
+                console.log('Public URL:', json.url);
+                return json.url;
+            } else {
+                throw new Error('Upload failed');
+            }
+        }
+
+        // usage (in Node you can use fs.createReadStream)
+    </script>
+</body>
+</html>
